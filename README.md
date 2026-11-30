@@ -59,6 +59,15 @@
 
 <a href="#"><img src="https://streak-stats.demolab.com?user=ToinNetuh&locale=pt_BR&hide_border=true&background=000000&ring=FFFFFF&fire=FFFFFF&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=C8C8C8&sideLabels=9A9A9A&dates=5C5C5C&stroke=2A2A2A" width="100%" alt="Sequência de contribuições"/></a>
 
+<a href="#"><img src="./assets/divider-bw.svg" width="100%"/></a>
+
+<a href="#"><img src="./assets/title-contato-bw.svg" width="100%" alt="Contato"/></a>
+
+<a href="https://wa.me/5562996638900?text=Ol%C3%A1%2C%20Toin!%20Vim%20pelo%20seu%20GitHub."><img src="./assets/contato-zap-bw.svg" width="49%" alt="WhatsApp: (62) 99663-8900"/></a>
+<a href="#"><img src="./assets/contato-discord-bw.svg" width="49%" alt="Discord: toiniu"/></a>
+
+<br/><br/>
+
 <a href="#"><img src="./assets/footer-bw.svg" width="100%" alt="Obrigado pela visita"/></a>
 
 </div>

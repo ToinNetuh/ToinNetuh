@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 130" width="590" height="130" role="img" aria-label="Discord: toiniu">
+<defs>
+  <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <circle cx="4.5" cy="4.5" r="1.7" fill="#ffffff"/></pattern>
+  <linearGradient id="hf" x1="0" x2="1"><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
+  <mask id="hm"><rect width="590" height="130" fill="url(#hf)"/></mask>
+  <clipPath id="c"><rect x="1" y="1" width="588" height="128" rx="14"/></clipPath>
+</defs>
+<style>
+.go{animation:go 1.8s ease-in-out infinite;}
+@keyframes go{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+</style>
+<rect x="1" y="1" width="588" height="128" rx="14" fill="#000000"/>
+<g clip-path="url(#c)"><rect width="590" height="130" fill="url(#dots)" mask="url(#hm)"/></g>
+<rect x="1" y="1" width="588" height="128" rx="14" fill="none" stroke="#5c5c5c" stroke-width="1.5"/>
+<g transform="translate(44 65)"><path d="M0,-1 L1,0 L0,1 L-1,0Z" fill="#ffffff" transform="scale(8)"/></g>
+<text x="72" y="52" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="6" fill="#9a9a9a">DISCORD</text>
+<text x="72" y="93" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="1" fill="#ffffff">toiniu</text>
+
+</svg>

@@ -1,4 +1,4 @@
-import shutil, subprocess, sys, os
+import shutil, subprocess, sys, os, time
 
 # Liga o comando *site na Tomoko (index.js). O services/site_toin.js novo já precisa estar gravado.
 os.chdir('/root/tomoko')
@@ -34,12 +34,32 @@ TROCAS = [
      "}\n"
      "\n"
      "// ── *githubicon: troca agora o ícone do README do GitHub pela foto do zap (só o dono) ──\n"),
+    # v2: *site painel manda o link privado dos bastidores (analytics), só no privado
+    ("  import { iniciarSiteToin, cardSite, definirAgora, alternarRecados, listarRecados, ogSite } from './services/site_toin.js';\n",
+     "  import { iniciarSiteToin, cardSite, definirAgora, alternarRecados, listarRecados, ogSite, linkBastidores } from './services/site_toin.js';\n"),
+    ("    const _siteAgora = _siteArg.match(/^agora\\b\\s*([\\s\\S]*)$/i);\n",
+     "    if (/^(painel|bastidores)\\b/i.test(_siteArg)) {\n"
+     "      if (String(from).endsWith('@g.us')) { await enviarResposta(sock, from, msg, '🔒 o link dos bastidores só vai no privado. Me manda *site painel lá.'); return true; }\n"
+     "      await enviarResposta(sock, from, msg, linkBastidores(/\\bnov[oa]\\b/i.test(_siteArg)));\n"
+     "      return true;\n"
+     "    }\n"
+     "    const _siteAgora = _siteArg.match(/^agora\\b\\s*([\\s\\S]*)$/i);\n"),
 ]
+
+# o que prova que cada troca já foi feita (ou foi superada por uma troca de versão mais nova)
+MARCAS = [
+    "listarRecados, ogSite",
+    "return 'site';",
+    "if (comando === 'site') {",
+    "linkBastidores } from './services/site_toin.js'",
+    "linkBastidores(/",
+]
+assert len(MARCAS) == len(TROCAS)
 
 s = open(ARQ, encoding='utf-8').read()
 original = s
-for velho, novo in TROCAS:
-    if novo in s:
+for (velho, novo), marca in zip(TROCAS, MARCAS):
+    if marca in s:
         continue  # já aplicado
     n = s.count(velho)
     if n != 1:
@@ -49,6 +69,8 @@ if s == original:
     print('já estava aplicado')
     sys.exit(0)
 bak = ARQ + '.antes-sitecmd.bak'
+if os.path.exists(bak):  # não apaga o backup de antes do *site existir
+    bak = ARQ + time.strftime('.antes-sitecmd-%Y%m%d%H%M.bak')
 shutil.copy(ARQ, bak)
 open(ARQ, 'w', encoding='utf-8').write(s)
 for arq in [ARQ, 'services/site_toin.js']:
@@ -56,4 +78,4 @@ for arq in [ARQ, 'services/site_toin.js']:
     if r.returncode:
         shutil.copy(bak, ARQ)
         sys.exit(f'node --check falhou em {arq}, voltei o index.js:\n{r.stderr[-1500:]}')
-print('ok: *site ligado e node --check passou')
+print(f'ok: *site ligado (com *site painel) e node --check passou · backup em {bak}')

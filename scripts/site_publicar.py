@@ -18,6 +18,7 @@ GERADOS = {'api', 'img/zap.jpg', 'img/discord.jpg', 'img/tomoko.jpg'}
 
 TOPO = """# toinnetuh.com.br (gerado por scripts/site_publicar.py)
 limit_req_zone $binary_remote_addr zone=toin_recado:1m rate=6r/m;
+limit_req_zone $binary_remote_addr zone=toin_bastidores:1m rate=20r/m;
 """
 
 COMUM = """
@@ -35,6 +36,18 @@ COMUM = """
         limit_req_status 429;
         client_max_body_size 8k;
         proxy_pass http://127.0.0.1:3013/recado;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header Host $host;
+        proxy_read_timeout 25s;
+    }
+    # o segredo da Albedo: só serve para aparecer no log e a Tomoko contar
+    location = /api/evento { add_header Cache-Control "no-store" always; return 204; }
+    # analytics só do dono: a chave não pode cair no log
+    location = /bastidores {
+        access_log off;
+        limit_req zone=toin_bastidores burst=5 nodelay;
+        limit_req_status 429;
+        proxy_pass http://127.0.0.1:3013;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header Host $host;
         proxy_read_timeout 25s;
@@ -151,6 +164,8 @@ def teste():
         print('https ->', sh(f'curl -s -o /dev/null -w "%{{http_code}} %{{size_download}}B" {base}/')[1])
         # recado inválido de propósito: tem que voltar 400 da Tomoko (prova que o proxy chega nela)
         print('recado (teste vazio) ->', sh(f"curl -s -w ' %{{http_code}}' -X POST -H 'Content-Type: application/json' -d '{{}}' {base}/api/recado")[1])
+        print('bastidores sem chave ->', sh(f'curl -s -o /dev/null -w "%{{http_code}}" {base}/bastidores')[1], '(tem que ser 404)')
+        print('evento ->', sh(f"curl -s -o /dev/null -w '%{{http_code}}' --resolve {DOMINIO}:443:127.0.0.1 'https://{DOMINIO}/api/evento?e=teste'")[1], '(tem que ser 204)')
     print(sh(f'getent hosts {DOMINIO}')[1] or 'DNS: o domínio ainda não resolve')
 
 if __name__ == '__main__':

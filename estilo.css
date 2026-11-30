@@ -112,7 +112,7 @@ a { color: inherit; }
 .q-olhos figcaption { position: absolute; left: 16px; bottom: 16px; max-width: calc(100% - 32px); font-size: clamp(14px, 1.4vw, 17px); }
 
 .sfx-kata { left: calc(54% - 1.6em); top: clamp(40px, 5vw, 70px); transform: rotate(-10deg); font-size: clamp(40px, 5.4vw, 80px); }
-.sfx-gogo { left: 44%; bottom: clamp(48px, 6vw, 84px); transform: rotate(8deg); color: var(--tinta); -webkit-text-stroke-color: var(--papel); font-size: clamp(38px, 5.6vw, 78px); }
+.sfx-gogo { left: 41%; bottom: clamp(200px, 25vw, 300px); transform: rotate(8deg); color: var(--tinta); -webkit-text-stroke-color: var(--papel); font-size: clamp(38px, 5.6vw, 78px); }
 
 /* entrada da capa: um movimento só, na ordem de leitura */
 @media (prefers-reduced-motion: no-preference) {

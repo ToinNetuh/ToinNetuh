@@ -60,8 +60,7 @@
 
 <br/>
 
-<img width="49%" align="top" src="https://github-readme-stats.vercel.app/api?username=ToinNetuh&show_icons=true&include_all_commits=true&hide_rank=true&hide_border=true&bg_color=110625&title_color=E07AD8&icon_color=4FD1C5&text_color=E9D5F5&locale=pt-br" alt="Estatísticas do GitHub"/>
-<img width="49%" align="top" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ToinNetuh&layout=compact&langs_count=6&card_width=467&hide_border=true&bg_color=110625&title_color=E07AD8&text_color=E9D5F5&locale=pt-br" alt="Linguagens mais usadas"/>
+<img src="https://github-readme-stats.vercel.app/api?username=ToinNetuh&show_icons=true&include_all_commits=true&hide_rank=true&hide_border=true&card_width=480&bg_color=110625&title_color=E07AD8&icon_color=4FD1C5&text_color=E9D5F5&locale=pt-br" alt="Estatísticas do GitHub"/>
 
 <img src="https://streak-stats.demolab.com?user=ToinNetuh&locale=pt_BR&hide_border=true&background=110625&ring=E07AD8&fire=FF6B8B&currStreakNum=FFD6F6&sideNums=E07AD8&currStreakLabel=4FD1C5&sideLabels=C47CCF&dates=A363AE&stroke=50166F" width="100%" alt="Sequência de contribuições"/>
 

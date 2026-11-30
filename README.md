@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="./assets/header.svg" width="100%" alt="TOIN — Desenvolvedor · Automação · Bots · Agentes de IA"/>
+<img src="./assets/header-bw.svg" width="100%" alt="TOIN — Desenvolvedor · Automação · Bots · Agentes de IA"/>
 
 <a href="https://github.com/ToinNetuh">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=21&duration=3200&pause=900&color=808080&center=true&vCenter=true&width=640&height=46&lines=Desenvolvedor+de+automa%C3%A7%C3%B5es+e+bots;Python+%C2%B7+Node.js+%C2%B7+Agentes+de+IA;Transformando+processos+manuais+em+sistemas" alt="Desenvolvedor de automações e bots"/>
 </a>
 
-<img src="./assets/divider.svg" width="100%"/>
+<img src="./assets/divider-bw.svg" width="100%"/>
 
-<img src="./assets/title-sobre.svg" width="100%" alt="Sobre mim"/>
+<img src="./assets/title-sobre-bw.svg" width="100%" alt="Sobre mim"/>
 
-<img src="./assets/status.svg" width="100%" alt="Perfil: Toin, desenvolvedor de automações — Python, Node.js, bots, IA e integrações"/>
+<img src="./assets/status-bw.svg" width="100%" alt="Perfil: Toin, desenvolvedor de automações — Python, Node.js, bots, IA e integrações"/>
 
 </div>
 
@@ -31,9 +31,9 @@
 
 <div align="center">
 
-<img src="./assets/divider.svg" width="100%"/>
+<img src="./assets/divider-bw.svg" width="100%"/>
 
-<img src="./assets/title-stack.svg" width="100%" alt="Tecnologias"/>
+<img src="./assets/title-stack-bw.svg" width="100%" alt="Tecnologias"/>
 
 <br/>
 
@@ -51,14 +51,14 @@
 
 <br/>
 
-<img src="./assets/divider.svg" width="100%"/>
+<img src="./assets/divider-bw.svg" width="100%"/>
 
-<img src="./assets/title-stats.svg" width="100%" alt="Atividade"/>
+<img src="./assets/title-stats-bw.svg" width="100%" alt="Atividade"/>
 
 <br/>
 
 <img src="https://streak-stats.demolab.com?user=ToinNetuh&locale=pt_BR&hide_border=true&background=000000&ring=FFFFFF&fire=FFFFFF&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=C8C8C8&sideLabels=9A9A9A&dates=5C5C5C&stroke=2A2A2A" width="100%" alt="Sequência de contribuições"/>
 
-<img src="./assets/footer.svg" width="100%" alt="Obrigado pela visita"/>
+<img src="./assets/footer-bw.svg" width="100%" alt="Obrigado pela visita"/>
 
 </div>

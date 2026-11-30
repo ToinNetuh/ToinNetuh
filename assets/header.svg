@@ -50,7 +50,7 @@
       <path d="M0.0,-9.0 L2.2,-3.1 L8.6,-2.8 L3.6,1.2 L5.3,7.3 L0.0,3.8 L-5.3,7.3 L-3.6,1.2 L-8.6,-2.8 L-2.2,-3.1Z" fill="#ff6b8b"/>
     </g></g>
     <text x="106" y="115" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="5" fill="#4fd1c5">BEM-VINDO</text>
-    <text x="236" y="115" font-family="'Yu Gothic UI', 'Hiragino Sans', 'Noto Sans JP', 'Meiryo', sans-serif" font-size="17" font-weight="700" letter-spacing="3" fill="#a363ae">・ようこそ</text>
+    <text x="262" y="115" font-family="'Yu Gothic UI', 'Hiragino Sans', 'Noto Sans JP', 'Meiryo', sans-serif" font-size="17" font-weight="700" letter-spacing="3" fill="#a363ae">ようこそ</text>
 
     <g class="fl">
       <g class="ab"><text x="62" y="238" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="132" font-weight="900" letter-spacing="10" fill="#4fd1c5" opacity=".55">TOIN</text></g>

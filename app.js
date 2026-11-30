@@ -121,6 +121,11 @@
     } else fala = 'Tô online, cuidando do zap do Toin. Meu diário de commits começou agora.';
     falar($('[data-tomoko-fala]'), fala);
 
+    // último capítulo da linha do tempo
+    if (di.total) {
+      $('[data-tl-agora]').textContent = `A Tomoko já fez ${plural(di.total, 'commit', 'commits')} no diário${(di.sequencia || 0) > 1 ? `, ${plural(di.sequencia, 'dia', 'dias')} seguidos` : ''}. E eu sigo automatizando o que dá.`;
+    }
+
     const agora = d.agora?.texto ? d.agora : null;
     const caixa = $('[data-agora]');
     caixa.hidden = !agora;
@@ -165,7 +170,7 @@
       const info = [r.linguagem, r.estrelas ? plural(r.estrelas, 'estrela', 'estrelas') : null, r.atualizado ? `atualizado ${relativo(r.atualizado)}` : null].filter(Boolean).join(', ');
       return `<li style="--atraso:${(i * 0.08).toFixed(2)}s"><a href="${esc(r.url)}" target="_blank" rel="noopener"><span class="repo-nome">${esc(r.nome)}</span>${r.descricao ? `<span class="repo-desc">${esc(r.descricao)}</span>` : ''}${info ? `<span class="repo-info">${esc(info.charAt(0).toUpperCase() + info.slice(1))}</span>` : ''}</a></li>`;
     }).join('');
-    lista.forEach((r) => { const el = $(`[data-estrelas="${CSS.escape(r.nome)}"]`); if (el) el.textContent = num(r.estrelas); });
+    lista.forEach((r) => $$(`[data-estrelas="${CSS.escape(r.nome)}"]`).forEach((el) => { el.textContent = num(r.estrelas); }));
   }
 
   async function carregar() {
@@ -176,6 +181,7 @@
       d = await r.json();
     } catch { return; }
     tomoko(d);
+    segredoAntes = d.segredo || 0;
     pontos(d.github?.contribuicoes);
     repos(d.github?.repos);
     for (const [qual, url] of Object.entries(d.avatares || {})) {
@@ -185,6 +191,43 @@
     if (quando && d.atualizado) { quando.hidden = false; quando.textContent = `Dados do GitHub atualizados ${relativo(d.atualizado)}.`; }
   }
   carregar();
+
+  // ---------- segredo: 5 cliques seguidos na Albedo ----------
+  let segredoAntes = 0;
+  const albedo = $('[data-segredo]');
+  if (albedo) {
+    const palco = albedo.parentElement;
+    const sfx = $('.sfx-segredo', palco);
+    const fala = $('[data-segredo-fala]', palco);
+    const impacto = $('.impacto');
+    const FALAS = [
+      () => `ドン！ Achou o segredo! ${segredoAntes ? `Antes de você, ${plural(segredoAntes, 'pessoa achou', 'pessoas acharam')} isso.` : 'Que eu saiba, ninguém tinha achado ainda.'}`,
+      () => 'Cinco cliques de novo? Você é persistente. Gostei.',
+      () => 'Já que você está aqui, deixa um recado do lado. A Tomoko entrega pro Toin.',
+      () => 'Pode parar, eu não tenho mais segredos. …Ou tenho?',
+    ];
+    let cliques = 0, ultimo = 0, vez = 0, contou = false, esconder = 0;
+    const reiniciar = (el, classe) => { el.classList.remove(classe); void el.offsetWidth; el.classList.add(classe); };
+    albedo.addEventListener('click', () => {
+      const t = performance.now();
+      cliques = t - ultimo < 650 ? cliques + 1 : 1;
+      ultimo = t;
+      if (cliques < 5) { if (cliques >= 3 && !calmo) reiniciar(albedo, 'cutucado'); return; }
+      cliques = 0;
+      fala.textContent = FALAS[Math.min(vez++, FALAS.length - 1)]();
+      sfx.hidden = true; fala.hidden = true; void palco.offsetWidth;
+      sfx.hidden = false; fala.hidden = false;
+      if (!calmo) {
+        reiniciar(impacto, 'de-novo');
+        reiniciar(albedo, 'tremendo');
+        albedo.classList.add('negativo');
+        setTimeout(() => albedo.classList.remove('negativo'), 900);
+      }
+      clearTimeout(esconder);
+      esconder = setTimeout(() => { sfx.hidden = true; fala.hidden = true; }, 8000);
+      if (!contou) { contou = true; fetch('/api/evento?e=albedo', { cache: 'no-store', keepalive: true }).catch(() => {}); }
+    });
+  }
 
   // ---------- recado pela Tomoko ----------
   const form = $('[data-recado]');

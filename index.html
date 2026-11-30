@@ -21,8 +21,8 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preload" href="/fontes/dela-gothic-one.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fontes/zen-kaku-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo.css?v=3">
-<script src="/app.js?v=3" defer></script>
+<link rel="stylesheet" href="/estilo.css?v=4">
+<script src="/app.js?v=4" defer></script>
 </head>
 <body>
 <a class="pular" href="#trabalhos">Pular para os trabalhos</a>
@@ -145,12 +145,65 @@
     <p class="gh-atualizado" data-gh-atualizado hidden></p>
   </section>
 
+  <section class="secao" id="historia" aria-labelledby="t-hist">
+    <h2 class="narracao titulo" id="t-hist" data-revelar>Até aqui</h2>
+    <ol class="linha" data-revelar>
+      <li class="cap" data-revelar>
+        <p class="cap-data"><time datetime="2020-12">Dez 2020</time></p>
+        <div class="quadro cap-quadro">
+          <h3>Conta no GitHub</h3>
+          <p>Criei o <strong>ToinNetuh</strong> pra guardar os primeiros códigos.</p>
+        </div>
+      </li>
+      <li class="cap" data-revelar>
+        <p class="cap-data"><time datetime="2021-01">Jan 2021</time></p>
+        <div class="quadro cap-quadro">
+          <h3>ToiniuBot</h3>
+          <p>Meu primeiro bot, em JavaScript. Até hoje é o repositório com <mark class="grifo">mais estrelas: <strong data-estrelas="ToiniuBot">32</strong></mark>.</p>
+        </div>
+      </li>
+      <li class="cap" data-revelar>
+        <p class="cap-data"><time datetime="2026-05">Mai 2026</time></p>
+        <div class="quadro cap-quadro">
+          <h3>A Tomoko ganha casa</h3>
+          <p>Ela passa a morar numa VPS e fica <mark class="grifo">ligada 24 horas</mark> cuidando do zap.</p>
+        </div>
+      </li>
+      <li class="cap" data-revelar>
+        <p class="cap-data"><time datetime="2026-11-28">28 Nov 2026</time></p>
+        <div class="quadro cap-quadro">
+          <h3>Agente Jurídico</h3>
+          <p>Agentes de IA para a rotina de um escritório de advocacia. O agente sugere, uma pessoa valida.</p>
+        </div>
+      </li>
+      <li class="cap" data-revelar>
+        <p class="cap-data"><time datetime="2026-11-30">30 Nov 2026</time></p>
+        <div class="quadro cap-quadro">
+          <h3>Este site no ar</h3>
+          <p>E no mesmo dia a Tomoko começou o <mark class="grifo">diário de commits</mark>: um por dia, sozinha.</p>
+        </div>
+      </li>
+      <li class="cap cap-agora" data-revelar>
+        <p class="cap-data">Agora</p>
+        <div class="quadro cap-quadro">
+          <h3>Capítulo atual</h3>
+          <p data-tl-agora>A Tomoko segue fazendo um commit por dia, e eu sigo automatizando o que dá.</p>
+          <p class="cap-tsuzuku" aria-hidden="true">つづく</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
   <section class="secao" id="contato" aria-labelledby="t-contato">
     <h2 class="narracao titulo" id="t-contato" data-revelar>Fala comigo</h2>
     <div class="contato">
-      <figure class="quadro q-albedo" data-revelar>
-        <img src="/img/albedo.webp?v=3" width="640" height="640" alt="Ilustração em preto e branco de uma personagem de anime de cabelo claro e chifres">
-      </figure>
+      <div class="albedo-palco">
+        <figure class="quadro q-albedo" data-revelar data-segredo>
+          <img src="/img/albedo.webp?v=3" width="640" height="640" alt="Ilustração em preto e branco de uma personagem de anime de cabelo claro e chifres">
+        </figure>
+        <span class="sfx sfx-segredo" aria-hidden="true" hidden><span style="--i:0">ド</span><span style="--i:1">ド</span><span style="--i:2">ド</span><span style="--i:3">ド</span></span>
+        <p class="balao balao-segredo" data-segredo-fala role="status" aria-live="polite" hidden></p>
+      </div>
       <div class="baloes" data-revelar>
         <a class="balao balao-contato" style="--atraso:0s" href="https://wa.me/5562996638900?text=Ol%C3%A1%2C%20Toin!%20Vim%20pelo%20seu%20site." target="_blank" rel="noopener">
           <img class="avatar" data-avatar="zap" src="/img/zap.jpg" width="72" height="72" alt="">

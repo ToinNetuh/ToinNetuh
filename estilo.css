@@ -222,8 +222,10 @@ a { color: inherit; }
 
 /* ---------- contato ---------- */
 .contato { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
-.q-albedo { overflow: hidden; aspect-ratio: 1; position: sticky; top: 24px; }
-.q-albedo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15); transition: transform .6s ease; }
+.albedo-palco { position: sticky; top: 24px; }
+.q-albedo { overflow: hidden; aspect-ratio: 1; }
+.q-albedo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15); transition: transform .6s ease, filter .15s; }
+.q-albedo.negativo img { filter: grayscale(1) contrast(1.3) invert(1); }
 .q-albedo:hover img { transform: scale(1.04) rotate(-1deg); }
 .baloes { display: grid; gap: 18px; }
 .balao-contato { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; padding: 14px 22px 14px 14px; text-decoration: none; transition: transform .15s; }
@@ -258,6 +260,33 @@ a { color: inherit; }
 .recado-status.erro { color: var(--erro); }
 .recado-status.ok { justify-self: start; background: var(--marcador) no-repeat 0 75% / 100% 62%; padding: 0 .2em; }
 .recado.fechado .campo, .recado.fechado .recado-rodape { display: none; }
+
+/* ---------- linha do tempo ---------- */
+.linha { list-style: none; padding: 0; margin: 0; position: relative; display: grid; gap: clamp(18px, 2.6vw, 30px); }
+.linha::before { content: ""; position: absolute; left: 50%; top: 6px; bottom: 6px; width: 6px; margin-left: -3px; background: var(--tinta); }
+.cap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(44px, 6vw, 84px); align-items: start; --de: -40px; }
+.cap::before { content: ""; position: absolute; left: 50%; top: 10px; width: 30px; height: 30px; margin-left: -15px; background: var(--grifo); clip-path: var(--estrela); z-index: 1; }
+.cap::after { content: ""; position: absolute; left: 50%; top: 6px; width: 38px; height: 38px; margin-left: -19px; background: var(--tinta); clip-path: var(--estrela); }
+.cap-data { grid-column: 2; grid-row: 1; justify-self: start; margin-top: 8px; display: inline-block; background: var(--tinta); color: var(--papel); font: 400 clamp(16px, 1.6vw, 20px)/1.2 var(--display); padding: .4em .7em .45em; transform: rotate(-1.5deg); }
+.cap-quadro { grid-column: 1; grid-row: 1; padding: clamp(16px, 2.2vw, 24px) clamp(18px, 2.4vw, 26px); display: grid; gap: 6px; transition: transform .15s, box-shadow .15s; }
+.cap:nth-child(even) { --de: 40px; }
+.cap:nth-child(even) .cap-data { grid-column: 1; justify-self: end; transform: rotate(1.5deg); }
+.cap:nth-child(even) .cap-quadro { grid-column: 2; }
+.cap-quadro:hover { transform: translate(-3px, -3px) rotate(-.3deg); box-shadow: 7px 7px 0 var(--tinta); }
+.cap-quadro h3 { font: 400 clamp(22px, 2.2vw, 28px)/1.1 var(--display); }
+.cap-quadro p { max-width: 44ch; }
+.cap-agora .cap-quadro { background: var(--tinta); color: var(--papel); }
+.cap-agora .cap-quadro:hover { box-shadow: 7px 7px 0 var(--grifo); }
+.cap-agora .cap-data { background: var(--grifo); color: var(--tinta); border: 3px solid var(--tinta); }
+.cap-tsuzuku { justify-self: end; margin-top: 6px; font: 400 18px/1 var(--display); background: var(--papel); color: var(--tinta); padding: .35em 1.3em .4em .6em; clip-path: polygon(0 0, calc(100% - .8em) 0, 100% 50%, calc(100% - .8em) 100%, 0 100%); }
+
+/* ---------- segredo da Albedo ---------- */
+.sfx-segredo { left: -4%; top: 3%; transform: rotate(-12deg); font-size: clamp(56px, 8vw, 120px); z-index: 4; }
+.sfx-segredo[hidden], .balao-segredo[hidden] { display: none; }
+.balao-segredo { position: absolute; right: -8px; bottom: 16px; z-index: 5; max-width: min(84%, 360px); padding: 14px 20px; border-radius: 30px; font-weight: 700; font-size: 17px; line-height: 1.45; box-shadow: 6px 6px 0 var(--grifo); }
+.balao-segredo::before, .balao-segredo::after { content: ""; position: absolute; clip-path: polygon(0 100%, 30% 0, 100% 100%); }
+.balao-segredo::before { left: 34px; bottom: calc(100% - 1px); width: 40px; height: 34px; background: var(--tinta); }
+.balao-segredo::after { left: 38px; bottom: calc(100% - 5px); width: 31px; height: 28px; background: var(--papel); }
 
 /* ---------- fim ---------- */
 .fim { padding-block: clamp(48px, 8vw, 96px) 40px; display: grid; justify-items: end; gap: 10px; overflow: hidden; }
@@ -326,6 +355,20 @@ a { color: inherit; }
   .js .gh:not(.visto) .pontos span::before { transform: scale(0); }
   .js .gh.visto .pontos span::before { animation: pingo .4s var(--mola) calc(.5s + var(--c, 0) * 13ms) both; }
 
+  .js .linha[data-revelar]:not(.pronto)::before { transform: scaleY(0); transform-origin: 50% 0; transition: transform 1.6s cubic-bezier(.6, 0, .2, 1); }
+  .js .linha[data-revelar].visto:not(.pronto)::before { transform: none; }
+  .js .cap[data-revelar]:not(.pronto) { opacity: 0; translate: var(--de) 0; transition: opacity .3s, translate .6s var(--mola); }
+  .js .cap[data-revelar].visto:not(.pronto) { opacity: 1; translate: 0 0; }
+  .js .cap[data-revelar]:not(.pronto)::before, .js .cap[data-revelar]:not(.pronto)::after { scale: 0; rotate: -90deg; transition: scale .45s var(--mola) .2s, rotate .45s var(--mola) .2s; }
+  .js .cap[data-revelar].visto:not(.pronto)::before, .js .cap[data-revelar].visto:not(.pronto)::after { scale: 1; rotate: 0deg; }
+  .cap-agora .cap-tsuzuku { animation: empurra 1.4s ease-in-out infinite; }
+
+  .q-albedo.cutucado { animation: cutucar .25s linear; }
+  .q-albedo.tremendo { animation: tremor .4s linear; }
+  .sfx-segredo:not([hidden]) > span { animation: carimbo .3s var(--mola) calc(var(--i) * .07s) both; }
+  .balao-segredo:not([hidden]) { animation: estalo .45s var(--mola) .15s both; }
+  .impacto.de-novo { animation: flash2 .12s steps(1, end) 1 forwards; }
+
   .js .fim[data-revelar]:not(.pronto) .tsuzuku { transform: translateX(120%); transition: transform .7s cubic-bezier(.2, .9, .3, 1.15) .1s; }
   .js .fim[data-revelar].visto:not(.pronto) .tsuzuku { transform: none; }
 }
@@ -361,6 +404,9 @@ a { color: inherit; }
 @keyframes correr { to { transform: translateX(-50%); } }
 @keyframes estouro { 0% { transform: scale(.25) rotate(-20deg); opacity: 1; } 55% { transform: scale(1.05) rotate(4deg); opacity: 1; } 100% { transform: scale(1.18) rotate(8deg); opacity: 0; } }
 @keyframes pingo { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes flash2 { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes cutucar { 0%, 100% { rotate: 0deg; } 30% { rotate: -1.2deg; } 70% { rotate: 1deg; } }
+@keyframes empurra { 0%, 100% { translate: 0 0; } 50% { translate: 6px 0; } }
 
 /* ---------- telas menores ---------- */
 @media (max-width: 900px) {
@@ -378,7 +424,13 @@ a { color: inherit; }
   .trab-tomoko { grid-template-columns: 1fr; }
   .trab-tomoko::before { -webkit-mask-image: linear-gradient(180deg, #000, transparent 30%); mask-image: linear-gradient(180deg, #000, transparent 30%); }
   .contato { grid-template-columns: 1fr; }
-  .q-albedo { max-width: 420px; aspect-ratio: 16 / 10; position: relative; top: 0; }
+  .albedo-palco { max-width: 420px; position: relative; top: 0; }
+  .q-albedo { aspect-ratio: 16 / 10; }
+  .linha::before { left: 18px; }
+  .cap, .cap:nth-child(even) { grid-template-columns: minmax(0, 1fr); padding-left: 52px; row-gap: 10px; --de: 30px; }
+  .cap::before, .cap::after { left: 18px; }
+  .cap .cap-data, .cap:nth-child(even) .cap-data { grid-column: 1; grid-row: 1; justify-self: start; margin-top: 4px; transform: rotate(-1.5deg); }
+  .cap .cap-quadro, .cap:nth-child(even) .cap-quadro { grid-column: 1; grid-row: 2; }
   .balao-contato::before, .balao-contato::after, .recado::before, .recado::after { display: none; }
   .balao-contato:nth-child(2) { margin-left: 0; }
 }

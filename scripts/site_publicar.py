@@ -1,0 +1,165 @@
+"""Publica o toinnetuh.com.br na VPS.
+
+  python3 scripts/site_publicar.py           baixa a branch "site" do GitHub e atualiza /var/www/toinnetuh + nginx
+  python3 scripts/site_publicar.py cert      também tira o certificado HTTPS (precisa do DNS já apontado pra cá)
+  python3 scripts/site_publicar.py teste     só mostra o que o nginx responde para o domínio
+"""
+import io, os, shutil, subprocess, sys, tarfile, tempfile, urllib.request, json
+
+DOMINIO = 'toinnetuh.com.br'
+WWW = 'www.' + DOMINIO
+PASTA = '/var/www/toinnetuh'
+TARBALL = 'https://codeload.github.com/ToinNetuh/ToinNetuh/tar.gz/refs/heads/site'
+CONF = '/etc/nginx/sites-available/toinnetuh'
+LINK = '/etc/nginx/sites-enabled/toinnetuh'
+CERT = f'/etc/letsencrypt/live/{DOMINIO}/fullchain.pem'
+# o que a Tomoko grava e não pode ser apagado ao publicar
+GERADOS = {'api', 'img/zap.jpg', 'img/discord.jpg', 'img/tomoko.jpg'}
+
+TOPO = """# toinnetuh.com.br (gerado por scripts/site_publicar.py)
+limit_req_zone $binary_remote_addr zone=toin_recado:1m rate=6r/m;
+"""
+
+COMUM = """
+    root /var/www/toinnetuh;
+    index index.html;
+    charset utf-8;
+    access_log /var/log/nginx/toinnetuh.access.log;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+    location = /api/status.json { expires -1; }
+    location = /api/recado {
+        limit_req zone=toin_recado burst=3 nodelay;
+        limit_req_status 429;
+        client_max_body_size 8k;
+        proxy_pass http://127.0.0.1:3013/recado;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header Host $host;
+        proxy_read_timeout 25s;
+    }
+    location /fontes/ { expires 30d; }
+    location /img/ { expires 1d; }
+    location ~ \\.(css|js)$ { expires 1h; }
+    location / { try_files $uri $uri/ =404; }
+"""
+
+def sh(cmd):
+    r = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+    return r.returncode, (r.stdout + r.stderr).strip()
+
+def conf_http():
+    return f"""{TOPO}server {{
+    listen 80;
+    server_name {DOMINIO} {WWW};
+    location /.well-known/acme-challenge/ {{ root /var/www/certbot; }}
+{COMUM}}}
+"""
+
+def conf_https():
+    ssl = f"""    ssl_certificate     /etc/letsencrypt/live/{DOMINIO}/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/{DOMINIO}/privkey.pem;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+"""
+    return f"""{TOPO}server {{
+    listen 80;
+    server_name {DOMINIO} {WWW};
+    location /.well-known/acme-challenge/ {{ root /var/www/certbot; }}
+    location / {{ return 301 https://{DOMINIO}$request_uri; }}
+}}
+server {{
+    listen 443 ssl http2;
+    server_name {WWW};
+{ssl}    return 301 https://{DOMINIO}$request_uri;
+}}
+server {{
+    listen 443 ssl http2;
+    server_name {DOMINIO};
+{ssl}    add_header Strict-Transport-Security "max-age=31536000" always;
+{COMUM}}}
+"""
+
+def publicar_arquivos():
+    print('baixando a branch site do GitHub...')
+    req = urllib.request.Request(TARBALL, headers={'User-Agent': 'tomoko'})
+    dados = urllib.request.urlopen(req, timeout=60).read()
+    tmp = tempfile.mkdtemp(prefix='site-')
+    with tarfile.open(fileobj=io.BytesIO(dados), mode='r:gz') as t:
+        t.extractall(tmp, filter='data')
+    raiz = os.path.join(tmp, os.listdir(tmp)[0])
+    os.makedirs(PASTA, exist_ok=True)
+    # apaga o que não é gerado pela Tomoko e copia a versão nova
+    for nome in os.listdir(PASTA):
+        if nome in GERADOS:
+            continue
+        caminho = os.path.join(PASTA, nome)
+        if nome == 'img':
+            for f in os.listdir(caminho):
+                if f'img/{f}' not in GERADOS:
+                    os.remove(os.path.join(caminho, f))
+            continue
+        shutil.rmtree(caminho) if os.path.isdir(caminho) else os.remove(caminho)
+    n = 0
+    for pasta, _, arquivos in os.walk(raiz):
+        rel = os.path.relpath(pasta, raiz)
+        for f in arquivos:
+            if rel == '.' and f in ('README.md', '.gitignore'):
+                continue
+            destino = os.path.join(PASTA, rel, f) if rel != '.' else os.path.join(PASTA, f)
+            os.makedirs(os.path.dirname(destino), exist_ok=True)
+            shutil.copy2(os.path.join(pasta, f), destino)
+            n += 1
+    shutil.rmtree(tmp)
+    os.makedirs(os.path.join(PASTA, 'api'), exist_ok=True)
+    sh(f'chmod -R a+rX {PASTA}')
+    print(f'{n} arquivos publicados em {PASTA}')
+
+def escrever_nginx():
+    texto = conf_https() if os.path.exists(CERT) else conf_http()
+    antigo = open(CONF).read() if os.path.exists(CONF) else None
+    open(CONF, 'w').write(texto)
+    if not os.path.islink(LINK):
+        os.symlink(CONF, LINK)
+    cod, saida = sh('nginx -t')
+    if cod != 0:
+        if antigo is None:
+            os.remove(LINK); os.remove(CONF)
+        else:
+            open(CONF, 'w').write(antigo)
+        print('nginx -t falhou, voltei a config anterior:\n' + saida)
+        sys.exit(1)
+    cod, saida = sh('systemctl reload nginx')
+    print('nginx recarregado' + (' com HTTPS' if os.path.exists(CERT) else ' (só HTTP, ainda sem certificado)') + (f'\n{saida}' if cod else ''))
+
+def tirar_cert():
+    cod, saida = sh(f'certbot certonly --webroot -w /var/www/certbot -d {DOMINIO} -d {WWW} '
+                    '--non-interactive --agree-tos --keep-until-expiring')
+    print(saida[-2500:])
+    if cod != 0:
+        print('certbot falhou (o DNS já aponta pra 37.60.248.120?)')
+        sys.exit(1)
+
+def teste():
+    import time
+    time.sleep(1)
+    for url in [f'http://127.0.0.1/', f'http://127.0.0.1/api/status.json']:
+        cod, saida = sh(f'curl -s -o /dev/null -w "%{{http_code}} %{{size_download}}B" -H "Host: {DOMINIO}" {url}')
+        print(url, '->', saida)
+    if os.path.exists(CERT):
+        base = f'--resolve {DOMINIO}:443:127.0.0.1 https://{DOMINIO}'
+        print('https ->', sh(f'curl -s -o /dev/null -w "%{{http_code}} %{{size_download}}B" {base}/')[1])
+        # recado inválido de propósito: tem que voltar 400 da Tomoko (prova que o proxy chega nela)
+        print('recado (teste vazio) ->', sh(f"curl -s -w ' %{{http_code}}' -X POST -H 'Content-Type: application/json' -d '{{}}' {base}/api/recado")[1])
+    print(sh(f'getent hosts {DOMINIO}')[1] or 'DNS: o domínio ainda não resolve')
+
+if __name__ == '__main__':
+    modo = sys.argv[1] if len(sys.argv) > 1 else ''
+    if modo == 'teste':
+        teste(); sys.exit(0)
+    publicar_arquivos()
+    if modo == 'cert':
+        escrever_nginx()  # garante o bloco da porta 80 com o desafio do certbot
+        tirar_cert()
+    escrever_nginx()
+    teste()

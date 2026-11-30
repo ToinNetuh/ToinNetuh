@@ -1,21 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 96" width="1200" height="96" role="img" aria-label="Tecnologias">
 <defs>
-  <linearGradient id="t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd6f6"/><stop offset=".5" stop-color="#e07ad8"/><stop offset="1" stop-color="#c47ccf"/></linearGradient>
-  <linearGradient id="ll" x1="1" x2="0"><stop offset="0" stop-color="#e07ad8"/><stop offset="1" stop-color="#e07ad8" stop-opacity="0"/></linearGradient>
-  <linearGradient id="lr" x1="0" x2="1"><stop offset="0" stop-color="#4fd1c5"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/></linearGradient>
-  <filter id="g" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <circle cx="4.5" cy="4.5" r="1.7" fill="#ffffff"/></pattern>
+  <linearGradient id="hf" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/></linearGradient>
+  <mask id="hm"><rect width="1200" height="96" fill="url(#hf)"/></mask>
+  <clipPath id="c"><rect x="1" y="1" width="1198" height="94" rx="12"/></clipPath>
 </defs>
 <style>
-.tw{transform-box:fill-box;transform-origin:center;animation:tw 3.2s ease-in-out infinite;}
-@keyframes tw{0%,100%{opacity:.15;transform:scale(.55) rotate(0deg)}50%{opacity:1;transform:scale(1.1) rotate(45deg)}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 3.6s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
 </style>
-<linearGradient id="tb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#110625"/><stop offset="1" stop-color="#290d42"/></linearGradient>
-<linearGradient id="tbs" x1="0" x2="1"><stop offset="0" stop-color="#e07ad8" stop-opacity=".1"/><stop offset=".5" stop-color="#e07ad8" stop-opacity=".9"/><stop offset="1" stop-color="#4fd1c5" stop-opacity=".1"/></linearGradient>
-<rect x="1" y="1" width="1198" height="94" rx="18" fill="url(#tb)" stroke="url(#tbs)" stroke-width="1.5"/>
-<text x="600" y="52" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="40" font-weight="800" fill="url(#t)" filter="url(#g)">Tecnologias</text>
-<text x="600" y="82" text-anchor="middle" font-family="'Yu Gothic UI', 'Hiragino Sans', 'Noto Sans JP', 'Meiryo', sans-serif" font-size="16" font-weight="700" letter-spacing="6" fill="#4fd1c5">技術スタック</text>
-<rect x="190" y="38" width="210" height="2" fill="url(#ll)"/>
-<rect x="800" y="38" width="210" height="2" fill="url(#lr)"/>
-<g transform="translate(420 39)"><path class="tw" d="M0,-1 C0.1,-0.1 0.1,-0.1 1,0 C0.1,0.1 0.1,0.1 0,1 C-0.1,0.1 -0.1,0.1 -1,0 C-0.1,-0.1 -0.1,-0.1 0,-1Z" fill="#e07ad8" transform="scale(10)" style="animation-delay:0s"/></g>
-<g transform="translate(780 39)"><path class="tw" d="M0,-1 C0.1,-0.1 0.1,-0.1 1,0 C0.1,0.1 0.1,0.1 0,1 C-0.1,0.1 -0.1,0.1 -1,0 C-0.1,-0.1 -0.1,-0.1 0,-1Z" fill="#4fd1c5" transform="scale(10)" style="animation-delay:1.4s"/></g>
+<rect x="1" y="1" width="1198" height="94" rx="12" fill="#000000"/>
+<g clip-path="url(#c)"><rect width="1200" height="96" fill="url(#dots)" mask="url(#hm)"/></g>
+<rect x="1" y="1" width="1198" height="94" rx="12" fill="none" stroke="#5c5c5c" stroke-width="1.5"/>
+<text x="600" y="52" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="38" font-weight="800" fill="#ffffff">Tecnologias</text>
+<text x="600" y="80" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="5" fill="#9a9a9a">FERRAMENTAS DO DIA A DIA</text>
+<rect x="250" y="38" width="170" height="1.5" fill="#5c5c5c"/>
+<rect x="780" y="38" width="170" height="1.5" fill="#5c5c5c"/>
+<g transform="translate(436 39)"><path class="pulse" d="M0,-1 L1,0 L0,1 L-1,0Z" fill="#ffffff" transform="scale(6)" style="animation-delay:0s"/></g>
+<g transform="translate(764 39)"><path class="pulse" d="M0,-1 L1,0 L0,1 L-1,0Z" fill="#ffffff" transform="scale(6)" style="animation-delay:1.4s"/></g>
 </svg>

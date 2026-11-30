@@ -1,30 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 230" width="1200" height="230" role="img" aria-label="Obrigado pela visita">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200" width="1200" height="200" role="img" aria-label="Obrigado pela visita">
 <defs>
-  <linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a363ae" stop-opacity=".55"/><stop offset="1" stop-color="#50166f" stop-opacity=".2"/></linearGradient>
-  <linearGradient id="w2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e07ad8" stop-opacity=".55"/><stop offset="1" stop-color="#290d42" stop-opacity=".4"/></linearGradient>
-  <linearGradient id="w3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#290d42"/><stop offset=".5" stop-color="#50166f"/><stop offset="1" stop-color="#290d42"/></linearGradient>
-  <linearGradient id="t" x1="0" x2="1"><stop offset="0" stop-color="#ffd6f6"/><stop offset="1" stop-color="#e07ad8"/></linearGradient>
-  <clipPath id="c"><rect width="1200" height="230" rx="22"/></clipPath>
+  <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <circle cx="4.5" cy="4.5" r="1.7" fill="#ffffff"/></pattern>
+  <linearGradient id="hf" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>
+  <mask id="hm"><rect width="1200" height="200" fill="url(#hf)"/></mask>
+  <clipPath id="c"><rect width="1200" height="200" rx="16"/></clipPath>
 </defs>
 <style>
-.tw{transform-box:fill-box;transform-origin:center;animation:tw 3.2s ease-in-out infinite;}
-@keyframes tw{0%,100%{opacity:.15;transform:scale(.55) rotate(0deg)}50%{opacity:1;transform:scale(1.1) rotate(45deg)}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 3.6s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
 
-.wa{animation:wa 9s linear infinite;} .wb{animation:wa 13s linear infinite reverse;} .wc{animation:wa 17s linear infinite;}
+.wa{animation:wa 12s linear infinite;} .wb{animation:wa 18s linear infinite reverse;}
 @keyframes wa{from{transform:translateX(0)}to{transform:translateX(-600px)}}
 </style>
 <g clip-path="url(#c)">
-  <rect width="1200" height="230" fill="#110625"/>
-  <text x="600" y="78" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="30" font-weight="800" fill="url(#t)">obrigado pela visita</text>
-  <text x="600" y="110" text-anchor="middle" font-family="'Yu Gothic UI', 'Hiragino Sans', 'Noto Sans JP', 'Meiryo', sans-serif" font-size="18" font-weight="700" letter-spacing="8" fill="#4fd1c5">またね！</text>
-  <path class="wc" d="M0 170 Q150 140 300 170 T600 170 T900 170 T1200 170 T1500 170 T1800 170 V230 H0Z" fill="url(#w1)"/>
-  <path class="wb" d="M0 185 Q150 210 300 185 T600 185 T900 185 T1200 185 T1500 185 T1800 185 V230 H0Z" fill="url(#w2)"/>
-  <path class="wa" d="M0 205 Q150 185 300 205 T600 205 T900 205 T1200 205 T1500 205 T1800 205 V230 H0Z" fill="url(#w3)"/>
-  <g transform="translate(380 64)"><path class="tw" d="M0,-1 C0.1,-0.1 0.1,-0.1 1,0 C0.1,0.1 0.1,0.1 0,1 C-0.1,0.1 -0.1,0.1 -1,0 C-0.1,-0.1 -0.1,-0.1 0,-1Z" fill="#e07ad8" transform="scale(10)" style="animation-delay:0s"/></g>
-<g transform="translate(820 64)"><path class="tw" d="M0,-1 C0.1,-0.1 0.1,-0.1 1,0 C0.1,0.1 0.1,0.1 0,1 C-0.1,0.1 -0.1,0.1 -1,0 C-0.1,-0.1 -0.1,-0.1 0,-1Z" fill="#4fd1c5" transform="scale(10)" style="animation-delay:1.2s"/></g>
-<g transform="translate(120 50)"><path class="tw" d="M0,-1 C0.1,-0.1 0.1,-0.1 1,0 C0.1,0.1 0.1,0.1 0,1 C-0.1,0.1 -0.1,0.1 -1,0 C-0.1,-0.1 -0.1,-0.1 0,-1Z" fill="#ffd6f6" transform="scale(6)" style="animation-delay:0.6s"/></g>
-<g transform="translate(1080 40)"><path class="tw" d="M0,-1 C0.1,-0.1 0.1,-0.1 1,0 C0.1,0.1 0.1,0.1 0,1 C-0.1,0.1 -0.1,0.1 -1,0 C-0.1,-0.1 -0.1,-0.1 0,-1Z" fill="#ffd6f6" transform="scale(7)" style="animation-delay:2s"/></g>
-<g transform="translate(250 120)"><path class="tw" d="M0,-1 C0.1,-0.1 0.1,-0.1 1,0 C0.1,0.1 0.1,0.1 0,1 C-0.1,0.1 -0.1,0.1 -1,0 C-0.1,-0.1 -0.1,-0.1 0,-1Z" fill="#a363ae" transform="scale(5)" style="animation-delay:1.7s"/></g>
-<g transform="translate(960 125)"><path class="tw" d="M0,-1 C0.1,-0.1 0.1,-0.1 1,0 C0.1,0.1 0.1,0.1 0,1 C-0.1,0.1 -0.1,0.1 -1,0 C-0.1,-0.1 -0.1,-0.1 0,-1Z" fill="#a363ae" transform="scale(5)" style="animation-delay:0.4s"/></g>
+  <rect width="1200" height="200" fill="#000000"/>
+  <rect width="1200" height="200" fill="url(#dots)" mask="url(#hm)"/>
+  <text x="600" y="80" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="30" font-weight="800" fill="#ffffff">Obrigado pela visita</text>
+  <text x="600" y="110" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="5" fill="#9a9a9a">GITHUB.COM/TOINNETUH</text>
+  <path class="wb" d="M0 168 Q150 150 300 168 T600 168 T900 168 T1200 168 T1500 168 T1800 168 V200 H0Z" fill="#2a2a2a"/>
+  <path class="wa" d="M0 182 Q150 196 300 182 T600 182 T900 182 T1200 182 T1500 182 T1800 182 V200 H0Z" fill="#161616" stroke="#5c5c5c" stroke-width="1"/>
+  <g transform="translate(420 70)"><path class="pulse" d="M0,-1 L1,0 L0,1 L-1,0Z" fill="#ffffff" transform="scale(6)" style="animation-delay:0s"/></g>
+<g transform="translate(780 70)"><path class="pulse" d="M0,-1 L1,0 L0,1 L-1,0Z" fill="#ffffff" transform="scale(6)" style="animation-delay:1.3s"/></g>
 </g>
+<rect x=".75" y=".75" width="1198.5" height="198.5" rx="16" fill="none" stroke="#2a2a2a" stroke-width="1.5"/>
 </svg>

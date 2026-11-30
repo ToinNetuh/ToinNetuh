@@ -1,21 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 34" width="1200" height="34">
 <defs>
   <linearGradient id="l" x1="0" x2="1">
-    <stop offset="0" stop-color="#a363ae" stop-opacity="0"/><stop offset=".3" stop-color="#a363ae"/>
-    <stop offset=".5" stop-color="#e07ad8"/><stop offset=".7" stop-color="#4fd1c5"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/>
+    <stop offset="0" stop-color="#9a9a9a" stop-opacity="0"/><stop offset=".5" stop-color="#9a9a9a"/><stop offset="1" stop-color="#9a9a9a" stop-opacity="0"/>
   </linearGradient>
-  <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 </defs>
 <style>
-.tw{transform-box:fill-box;transform-origin:center;animation:tw 3.2s ease-in-out infinite;}
-@keyframes tw{0%,100%{opacity:.15;transform:scale(.55) rotate(0deg)}50%{opacity:1;transform:scale(1.1) rotate(45deg)}}
-
-.sh{animation:sh 3.5s ease-in-out infinite;}
-@keyframes sh{from{transform:translateX(-200px)}to{transform:translateX(1200px)}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 3.6s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
 </style>
-<rect x="60" y="16" width="1080" height="2" fill="url(#l)"/>
-<rect class="sh" x="0" y="16" width="160" height="2" fill="url(#sh)"/>
-<g transform="translate(600 17)"><path class="tw" d="M0,-1 C0.1,-0.1 0.1,-0.1 1,0 C0.1,0.1 0.1,0.1 0,1 C-0.1,0.1 -0.1,0.1 -1,0 C-0.1,-0.1 -0.1,-0.1 0,-1Z" fill="#ffd6f6" transform="scale(11)" style="animation-delay:0s"/></g>
-<g transform="translate(560 17)"><path class="tw" d="M0,-1 C0.1,-0.1 0.1,-0.1 1,0 C0.1,0.1 0.1,0.1 0,1 C-0.1,0.1 -0.1,0.1 -1,0 C-0.1,-0.1 -0.1,-0.1 0,-1Z" fill="#e07ad8" transform="scale(5)" style="animation-delay:0.8s"/></g>
-<g transform="translate(640 17)"><path class="tw" d="M0,-1 C0.1,-0.1 0.1,-0.1 1,0 C0.1,0.1 0.1,0.1 0,1 C-0.1,0.1 -0.1,0.1 -1,0 C-0.1,-0.1 -0.1,-0.1 0,-1Z" fill="#4fd1c5" transform="scale(5)" style="animation-delay:1.6s"/></g>
+<rect x="80" y="16.5" width="1040" height="1.5" fill="url(#l)"/>
+<g transform="translate(600 17)"><path class="pulse" d="M0,-1 L1,0 L0,1 L-1,0Z" fill="#9a9a9a" transform="scale(7)" style="animation-delay:0s"/></g>
+<g transform="translate(576 17)"><path class="pulse" d="M0,-1 L1,0 L0,1 L-1,0Z" fill="#5c5c5c" transform="scale(3)" style="animation-delay:0.9s"/></g>
+<g transform="translate(624 17)"><path class="pulse" d="M0,-1 L1,0 L0,1 L-1,0Z" fill="#5c5c5c" transform="scale(3)" style="animation-delay:1.8s"/></g>
 </svg>

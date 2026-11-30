@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="./assets/header-bw.svg" width="100%" alt="TOIN — Desenvolvedor · Automação · Bots · Agentes de IA"/>
+<a href="#"><img src="./assets/header-bw.svg" width="100%" alt="TOIN — Desenvolvedor · Automação · Bots · Agentes de IA"/></a>
 
-<a href="https://github.com/ToinNetuh">
+<a href="#">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=21&duration=3200&pause=900&color=808080&center=true&vCenter=true&width=640&height=46&lines=Desenvolvedor+de+automa%C3%A7%C3%B5es+e+bots;Python+%C2%B7+Node.js+%C2%B7+Agentes+de+IA;Transformando+processos+manuais+em+sistemas" alt="Desenvolvedor de automações e bots"/>
 </a>
 
-<img src="./assets/divider-bw.svg" width="100%"/>
+<a href="#"><img src="./assets/divider-bw.svg" width="100%"/></a>
 
-<img src="./assets/title-sobre-bw.svg" width="100%" alt="Sobre mim"/>
+<a href="#"><img src="./assets/title-sobre-bw.svg" width="100%" alt="Sobre mim"/></a>
 
-<img src="./assets/status-bw.svg" width="100%" alt="Perfil: Toin, desenvolvedor de automações — Python, Node.js, bots, IA e integrações"/>
+<a href="#"><img src="./assets/status-bw.svg" width="100%" alt="Perfil: Toin, desenvolvedor de automações — Python, Node.js, bots, IA e integrações"/></a>
 
 </div>
 
@@ -31,34 +31,34 @@
 
 <div align="center">
 
-<img src="./assets/divider-bw.svg" width="100%"/>
+<a href="#"><img src="./assets/divider-bw.svg" width="100%"/></a>
 
-<img src="./assets/title-stack-bw.svg" width="100%" alt="Tecnologias"/>
-
-<br/>
-
-<img src="https://img.shields.io/badge/Python-000000?style=for-the-badge&logo=python&logoColor=white"/>
-<img src="https://img.shields.io/badge/JavaScript-000000?style=for-the-badge&logo=javascript&logoColor=white"/>
-<img src="https://img.shields.io/badge/Node.js-000000?style=for-the-badge&logo=nodedotjs&logoColor=white"/>
-<img src="https://img.shields.io/badge/HTML5-000000?style=for-the-badge&logo=html5&logoColor=white"/>
-<img src="https://img.shields.io/badge/CSS-000000?style=for-the-badge&logo=css&logoColor=white"/>
-<br/>
-<img src="https://img.shields.io/badge/WhatsApp_Bots-2a2a2a?style=for-the-badge&logo=whatsapp&logoColor=white"/>
-<img src="https://img.shields.io/badge/Discord_Bots-2a2a2a?style=for-the-badge&logo=discord&logoColor=white"/>
-<img src="https://img.shields.io/badge/Linux-2a2a2a?style=for-the-badge&logo=linux&logoColor=white"/>
-<img src="https://img.shields.io/badge/Git-2a2a2a?style=for-the-badge&logo=git&logoColor=white"/>
-<img src="https://img.shields.io/badge/VS_Code-2a2a2a?style=for-the-badge&logo=vscodium&logoColor=white"/>
+<a href="#"><img src="./assets/title-stack-bw.svg" width="100%" alt="Tecnologias"/></a>
 
 <br/>
 
-<img src="./assets/divider-bw.svg" width="100%"/>
-
-<img src="./assets/title-stats-bw.svg" width="100%" alt="Atividade"/>
+<a href="#"><img src="https://img.shields.io/badge/Python-000000?style=for-the-badge&logo=python&logoColor=white"/></a>
+<a href="#"><img src="https://img.shields.io/badge/JavaScript-000000?style=for-the-badge&logo=javascript&logoColor=white"/></a>
+<a href="#"><img src="https://img.shields.io/badge/Node.js-000000?style=for-the-badge&logo=nodedotjs&logoColor=white"/></a>
+<a href="#"><img src="https://img.shields.io/badge/HTML5-000000?style=for-the-badge&logo=html5&logoColor=white"/></a>
+<a href="#"><img src="https://img.shields.io/badge/CSS-000000?style=for-the-badge&logo=css&logoColor=white"/></a>
+<br/>
+<a href="#"><img src="https://img.shields.io/badge/WhatsApp_Bots-2a2a2a?style=for-the-badge&logo=whatsapp&logoColor=white"/></a>
+<a href="#"><img src="https://img.shields.io/badge/Discord_Bots-2a2a2a?style=for-the-badge&logo=discord&logoColor=white"/></a>
+<a href="#"><img src="https://img.shields.io/badge/Linux-2a2a2a?style=for-the-badge&logo=linux&logoColor=white"/></a>
+<a href="#"><img src="https://img.shields.io/badge/Git-2a2a2a?style=for-the-badge&logo=git&logoColor=white"/></a>
+<a href="#"><img src="https://img.shields.io/badge/VS_Code-2a2a2a?style=for-the-badge&logo=vscodium&logoColor=white"/></a>
 
 <br/>
 
-<img src="https://streak-stats.demolab.com?user=ToinNetuh&locale=pt_BR&hide_border=true&background=000000&ring=FFFFFF&fire=FFFFFF&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=C8C8C8&sideLabels=9A9A9A&dates=5C5C5C&stroke=2A2A2A" width="100%" alt="Sequência de contribuições"/>
+<a href="#"><img src="./assets/divider-bw.svg" width="100%"/></a>
 
-<img src="./assets/footer-bw.svg" width="100%" alt="Obrigado pela visita"/>
+<a href="#"><img src="./assets/title-stats-bw.svg" width="100%" alt="Atividade"/></a>
+
+<br/>
+
+<a href="#"><img src="https://streak-stats.demolab.com?user=ToinNetuh&locale=pt_BR&hide_border=true&background=000000&ring=FFFFFF&fire=FFFFFF&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=C8C8C8&sideLabels=9A9A9A&dates=5C5C5C&stroke=2A2A2A" width="100%" alt="Sequência de contribuições"/></a>
+
+<a href="#"><img src="./assets/footer-bw.svg" width="100%" alt="Obrigado pela visita"/></a>
 
 </div>

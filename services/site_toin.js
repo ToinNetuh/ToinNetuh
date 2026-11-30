@@ -546,7 +546,7 @@ function bastidores(req, res) {
     res.writeHead(302, {
       ...seguro,
       Location: '/bastidores',
-      'Set-Cookie': `${COOKIE}=${k}; Path=/bastidores; Max-Age=${90 * 24 * 3600}; HttpOnly; Secure; SameSite=Strict`,
+      'Set-Cookie': `${COOKIE}=${k}; Path=/bastidores; Max-Age=${90 * 24 * 3600}; HttpOnly; Secure; SameSite=Lax`,
     });
     return res.end();
   }

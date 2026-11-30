@@ -5,16 +5,23 @@
   <linearGradient id="hf" x1="0" x2="1"><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
   <mask id="hm"><rect width="590" height="130" fill="url(#hf)"/></mask>
   <clipPath id="c"><rect x="1" y="1" width="588" height="128" rx="14"/></clipPath>
+  <clipPath id="av"><circle cx="66" cy="65" r="42"/></clipPath>
 </defs>
 <style>
 .go{animation:go 1.8s ease-in-out infinite;}
 @keyframes go{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+.ring{transform-box:fill-box;transform-origin:center;animation:spin 24s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 <rect x="1" y="1" width="588" height="128" rx="14" fill="#000000"/>
 <g clip-path="url(#c)"><rect width="590" height="130" fill="url(#dots)" mask="url(#hm)"/></g>
 <rect x="1" y="1" width="588" height="128" rx="14" fill="none" stroke="#5c5c5c" stroke-width="1.5"/>
-<g transform="translate(44 65)"><path d="M0,-1 L1,0 L0,1 L-1,0Z" fill="#ffffff" transform="scale(8)"/></g>
-<text x="72" y="52" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="6" fill="#9a9a9a">DISCORD</text>
-<text x="72" y="93" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="1" fill="#ffffff">toiniu</text>
-
+<image id="avatar" href="data:image/jpeg;base64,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" x="24" y="23" width="84" height="84" clip-path="url(#av)" preserveAspectRatio="xMidYMid slice"/>
+<circle cx="66" cy="65" r="42" fill="none" stroke="#ffffff" stroke-width="3"/>
+<g class="ring"><circle cx="66" cy="65" r="51" fill="none" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="3 8"/></g>
+<text x="134" y="52" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="6" fill="#9a9a9a">DISCORD</text>
+<text x="134" y="92" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="1" fill="#ffffff">toiniu</text>
+<rect x="430" y="41" width="130" height="48" rx="6" fill="#ffffff"/>
+<text x="478" y="71" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="800" letter-spacing="3" fill="#000000">ABRIR</text>
+<g class="go"><path d="M540 65 l-9 -8 v16z" fill="#000000"/></g>
 </svg>

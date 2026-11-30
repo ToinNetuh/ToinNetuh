@@ -64,7 +64,7 @@
 <a href="#"><img src="./assets/title-contato-bw.svg" width="100%" alt="Contato"/></a>
 
 <a href="https://wa.me/5562996638900?text=Ol%C3%A1%2C%20Toin!%20Vim%20pelo%20seu%20GitHub."><img src="./assets/contato-zap-bw.svg" width="49%" alt="WhatsApp: (62) 99663-8900"/></a>
-<a href="#"><img src="./assets/contato-discord-bw.svg" width="49%" alt="Discord: toiniu"/></a>
+<a href="https://discord.com/users/428643172936056842"><img src="./assets/contato-discord-bw.svg" width="49%" alt="Discord: toiniu"/></a>
 
 <br/><br/>
 

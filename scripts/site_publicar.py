@@ -47,6 +47,40 @@ map "$toin_robo_ia$toin_dc$toin_previa:$uri" $toin_barrar {
 """
 LISTA_DC = '/etc/nginx/toin/datacenter.conf'
 
+# globo "você tá aqui": cidade aproximada pelo IP (base de scripts/site_geo.py).
+# Só entra na config se o módulo geoip2 e a base existirem; nada é gravado.
+GEO_BASE = '/var/lib/toin-geo/dbip-city-lite.mmdb'
+GEO_TOPO = f"""geoip2 {GEO_BASE} {{
+    auto_reload 6h;
+    $toin_geo_lat location latitude;
+    $toin_geo_lon location longitude;
+    $toin_geo_cidade city names en;
+    $toin_geo_uf subdivisions 0 names en;
+    $toin_geo_pais country iso_code;
+}}
+"""
+GEO_LOC = """    location = /api/onde {
+        default_type application/json;
+        access_log off;
+        add_header Cache-Control "no-store, private" always;
+        add_header X-Robots-Tag "noindex" always;
+        return 200 '{"lat":"$toin_geo_lat","lon":"$toin_geo_lon","cidade":"$toin_geo_cidade","uf":"$toin_geo_uf","pais":"$toin_geo_pais"}';
+    }
+"""
+
+
+def geo_ok():
+    import glob
+    return os.path.exists(GEO_BASE) and bool(glob.glob('/etc/nginx/modules-enabled/*geoip2*'))
+
+
+def topo():
+    return TOPO + (GEO_TOPO if geo_ok() else '')
+
+
+def comum():
+    return COMUM.replace('    location /fontes/', (GEO_LOC if geo_ok() else '    location = /api/onde { return 204; }\n') + '    location /fontes/', 1)
+
 COMUM = """
     root /var/www/toinnetuh;
     index index.html;
@@ -94,11 +128,11 @@ def sh(cmd):
     return r.returncode, (r.stdout + r.stderr).strip()
 
 def conf_http():
-    return f"""{TOPO}server {{
+    return f"""{topo()}server {{
     listen 80;
     server_name {DOMINIO} {WWW};
     location /.well-known/acme-challenge/ {{ root /var/www/certbot; }}
-{COMUM}}}
+{comum()}}}
 """
 
 def conf_https():
@@ -106,7 +140,7 @@ def conf_https():
     ssl_certificate_key /etc/letsencrypt/live/{DOMINIO}/privkey.pem;
     ssl_protocols       TLSv1.2 TLSv1.3;
 """
-    return f"""{TOPO}server {{
+    return f"""{topo()}server {{
     listen 80;
     server_name {DOMINIO} {WWW};
     location /.well-known/acme-challenge/ {{ root /var/www/certbot; }}
@@ -121,7 +155,7 @@ server {{
     listen 443 ssl http2;
     server_name {DOMINIO};
 {ssl}    add_header Strict-Transport-Security "max-age=31536000" always;
-{COMUM}}}
+{comum()}}}
 """
 
 def publicar_arquivos():
@@ -203,6 +237,7 @@ def teste():
         print('robô de IA na página ->', sh(f'curl -s -o /dev/null -w "%{{http_code}}" -A "GPTBot/1.2" {base}/')[1], '(tem que ser 403)')
         print('robô de IA no robots.txt ->', sh(f'curl -s -o /dev/null -w "%{{http_code}}" -A "GPTBot/1.2" {base}/robots.txt')[1], '(tem que ser 200)')
         print('prévia do zap ->', sh(f'curl -s -o /dev/null -w "%{{http_code}}" -A "WhatsApp/2.24" {base}/')[1], '(tem que ser 200)')
+        print('onde (globo) ->', sh(f"curl -s --resolve {DOMINIO}:443:127.0.0.1 https://{DOMINIO}/api/onde -w ' %{{http_code}}'")[1], '(da VPS vem vazio, normal)')
         print('lista de datacenter ->', sh(f'grep -c " 1;" {LISTA_DC}')[1], 'redes barradas')
         print('aviso noai ->', sh(f'curl -sI {base}/ | grep -i x-robots-tag')[1] or 'faltando')
     print(sh(f'getent hosts {DOMINIO}')[1] or 'DNS: o domínio ainda não resolve')

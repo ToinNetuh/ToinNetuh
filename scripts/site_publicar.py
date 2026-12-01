@@ -19,6 +19,19 @@ GERADOS = {'api', 'img/zap.jpg', 'img/discord.jpg', 'img/tomoko.jpg'}
 TOPO = """# toinnetuh.com.br (gerado por scripts/site_publicar.py)
 limit_req_zone $binary_remote_addr zone=toin_recado:1m rate=6r/m;
 limit_req_zone $binary_remote_addr zone=toin_bastidores:1m rate=20r/m;
+# contra cópia do site inteiro: visitante normal pede ~15 arquivos de uma vez
+limit_req_zone $binary_remote_addr zone=toin_geral:2m rate=10r/s;
+# robôs de IA (treino, busca com IA, agentes) e copiadores de site.
+# Prévia de link (WhatsApp, facebookexternalhit, Telegram, Discord) e buscadores normais passam.
+map $http_user_agent $toin_robo_ia {
+    default 0;
+    "~*(GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-Web|Claude-User|Claude-SearchBot|anthropic-ai|CCBot|GoogleOther|Google-CloudVertexBot|PerplexityBot|Perplexity-User|Bytespider|Applebot-Extended|meta-externalagent|meta-externalfetcher|FacebookBot|Amazonbot|cohere-ai|cohere-training|Diffbot|ImagesiftBot|Omgili|YouBot|AI2Bot|Ai2Bot-Dolma|DuckAssistBot|MistralAI|Timpibot|Webzio|img2dataset|PanguBot|Kangaroo Bot|Novellum|bedrockbot|LinerBot|Andibot|TikTokSpider|Brightbot|Crawlspace|Scrapy|ia_archiver|HTTrack|SiteSucker|Firecrawl|Jina|Scrapingbee|Apify)" 1;
+}
+# os avisos (robots.txt, ai.txt, tdmrep) continuam abertos para o robô ler que não pode
+map "$toin_robo_ia:$uri" $toin_barrar {
+    default 0;
+    "~^1:/(?!robots\\.txt$|ai\\.txt$|\\.well-known/tdmrep\\.json$)" 1;
+}
 """
 
 COMUM = """
@@ -28,6 +41,11 @@ COMUM = """
     access_log /var/log/nginx/toinnetuh.access.log;
     add_header X-Content-Type-Options "nosniff" always;
     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header X-Robots-Tag "noai, noimageai" always;
+    add_header tdm-reservation "1" always;
+    if ($toin_barrar) { return 403; }
+    limit_req zone=toin_geral burst=40 nodelay;
+    limit_req_status 429;
     gzip on;
     gzip_types text/css application/javascript application/json image/svg+xml;
     location = /api/status.json { expires -1; }
@@ -166,6 +184,10 @@ def teste():
         print('recado (teste vazio) ->', sh(f"curl -s -w ' %{{http_code}}' -X POST -H 'Content-Type: application/json' -d '{{}}' {base}/api/recado")[1])
         print('bastidores sem chave ->', sh(f'curl -s -o /dev/null -w "%{{http_code}}" {base}/bastidores')[1], '(tem que ser 404)')
         print('evento ->', sh(f"curl -s -o /dev/null -w '%{{http_code}}' --resolve {DOMINIO}:443:127.0.0.1 'https://{DOMINIO}/api/evento?e=teste'")[1], '(tem que ser 204)')
+        print('robô de IA na página ->', sh(f'curl -s -o /dev/null -w "%{{http_code}}" -A "GPTBot/1.2" {base}/')[1], '(tem que ser 403)')
+        print('robô de IA no robots.txt ->', sh(f'curl -s -o /dev/null -w "%{{http_code}}" -A "GPTBot/1.2" {base}/robots.txt')[1], '(tem que ser 200)')
+        print('prévia do zap ->', sh(f'curl -s -o /dev/null -w "%{{http_code}}" -A "WhatsApp/2.24" {base}/')[1], '(tem que ser 200)')
+        print('aviso noai ->', sh(f'curl -sI {base}/ | grep -i x-robots-tag')[1] or 'faltando')
     print(sh(f'getent hosts {DOMINIO}')[1] or 'DNS: o domínio ainda não resolve')
 
 if __name__ == '__main__':

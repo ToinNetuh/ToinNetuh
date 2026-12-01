@@ -44,6 +44,12 @@ TROCAS = [
      "      return true;\n"
      "    }\n"
      "    const _siteAgora = _siteArg.match(/^agora\\b\\s*([\\s\\S]*)$/i);\n"),
+    # v3: *site foto busca as fotos de perfil na hora
+    ("  import { iniciarSiteToin, cardSite, definirAgora, alternarRecados, listarRecados, ogSite, linkBastidores } from './services/site_toin.js';\n",
+     "  import { iniciarSiteToin, cardSite, definirAgora, alternarRecados, listarRecados, ogSite, linkBastidores, atualizarFotosAgora } from './services/site_toin.js';\n"),
+    ("    const _siteAgora = _siteArg.match(/^agora\\b\\s*([\\s\\S]*)$/i);\n",
+     "    if (/^fotos?\\b/i.test(_siteArg)) { await enviarResposta(sock, from, msg, await atualizarFotosAgora()); return true; }\n"
+     "    const _siteAgora = _siteArg.match(/^agora\\b\\s*([\\s\\S]*)$/i);\n"),
 ]
 
 # o que prova que cada troca já foi feita (ou foi superada por uma troca de versão mais nova)
@@ -53,6 +59,8 @@ MARCAS = [
     "if (comando === 'site') {",
     "linkBastidores } from './services/site_toin.js'",
     "linkBastidores(/",
+    "linkBastidores, atualizarFotosAgora }",
+    "await atualizarFotosAgora()",
 ]
 assert len(MARCAS) == len(TROCAS)
 
@@ -78,4 +86,4 @@ for arq in [ARQ, 'services/site_toin.js']:
     if r.returncode:
         shutil.copy(bak, ARQ)
         sys.exit(f'node --check falhou em {arq}, voltei o index.js:\n{r.stderr[-1500:]}')
-print(f'ok: *site ligado (com *site painel) e node --check passou · backup em {bak}')
+print(f'ok: *site ligado (com *site painel e *site foto) e node --check passou · backup em {bak}')

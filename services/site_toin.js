@@ -15,6 +15,7 @@ import { contribuicoes, sequencias } from './github_card.js';
 // - Recebe os recados do site (POST /api/recado -> 127.0.0.1:3013) e entrega no zap do dono.
 // - Conta as visitas pelo log do nginx (/var/log/nginx/toinnetuh.access.log).
 // - *site: card com visitas, recados, status e certificado; *site agora <texto>; *site recados [on|off].
+// - *site foto: busca na hora as fotos de perfil (Discord, zap, Tomoko) em vez de esperar a de 1x por dia.
 // - *site painel: link privado para /bastidores (analytics: dias, origens, aparelhos, horários e o segredo da Albedo).
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -128,6 +129,7 @@ async function gravarFoto(nome, buffer) {
   estado.versoes[nome] = hash;
 }
 
+let ultimasFalhas = {};
 async function atualizarFotos(getSock, donoJid, telefone) {
   const sock = getSock?.();
   const tarefas = [
@@ -145,9 +147,10 @@ async function atualizarFotos(getSock, donoJid, telefone) {
     }],
   ];
   let falhou = false;
+  ultimasFalhas = {};
   for (const [nome, pegar] of tarefas) {
     try { await gravarFoto(nome, await pegar()); }
-    catch (e) { falhou = true; console.error(`[site] foto ${nome}:`, e.message); }
+    catch (e) { falhou = true; ultimasFalhas[nome] = e.message; console.error(`[site] foto ${nome}:`, e.message); }
   }
   // se alguma foto falhou (ex.: zap ainda conectando), tenta de novo em ~30 min em vez de esperar 1 dia
   estado.fotos = falhou ? Date.now() - UM_DIA + 30 * 60 * 1000 : Date.now();
@@ -484,7 +487,7 @@ export async function cardSite() {
   <rect x="34" y="520" width="1132" height="72" fill="#000"/>
   <text x="600" y="566" font-family="${FONTE_TEXTO}" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">${esc(rodape)}</text>
   <text x="1166" y="640" font-family="${FONTE_TITULO}" font-size="30" fill="#000" text-anchor="end">つづく</text>
-  <text x="34" y="640" font-family="${FONTE_TEXTO}" font-size="18" fill="#555">*site agora &lt;texto&gt;   ·   *site recados [on|off]   ·   *site painel</text>
+  <text x="34" y="640" font-family="${FONTE_TEXTO}" font-size="18" fill="#555">*site agora &lt;texto&gt;   ·   *site recados [on|off]   ·   *site painel   ·   *site foto</text>
 </svg>`;
   const buffer = await sharp(Buffer.from(svg)).jpeg({ quality: 90 }).toBuffer();
   const legenda = [
@@ -495,7 +498,7 @@ export async function cardSite() {
     `📌 agora: ${estado.agora?.texto || '—'}`,
     cert !== null ? `🔒 certificado vence em ${cert} dias` : '🔒 sem certificado',
     '',
-    '*site agora <texto> · *site recados [on|off] · *site painel (bastidores)',
+    '*site agora <texto> · *site recados [on|off] · *site painel (bastidores) · *site foto (fotos de perfil agora)',
   ].join('\n');
   return { buffer, legenda };
 }
@@ -725,9 +728,11 @@ ${tile('acharam o segredo', totalSegredo())}
 }
 
 // ---------------------------------------------------------------- liga tudo
+let ligacao = null;
 export function iniciarSiteToin(getSock, donoJid, telefone) {
   if (iniciado) return;
   iniciado = true;
+  ligacao = { getSock, donoJid, telefone };
   ligarServidor(getSock, donoJid);
   const rodar = () => atualizarSiteToin(getSock, { donoJid, telefone }).catch((e) => console.error('[site] erro:', e.message));
   setTimeout(rodar, 60 * 1000);
@@ -744,4 +749,18 @@ export function statusSiteToin() {
   const min = Math.round((Date.now() - quando) / 60000);
   const hoje = estado.visitas?.[diaBR()]?.u || 0;
   return `${iniciado && min < 40 ? '🟢' : '🔴'} 🌐 *site* — ${hoje} ${hoje === 1 ? 'visitante' : 'visitantes'} hoje · ${num(estado.recadosTotal)} recados · dados de ${min < 1 ? 'agora' : `há ${min} min`}`;
+}
+
+// *site foto: busca agora as fotos de perfil (Discord, zap, Tomoko) e já atualiza o site
+export async function atualizarFotosAgora() {
+  if (!ligacao) throw new Error('o site ainda não foi ligado');
+  if (rodando) await rodando.catch(() => {}); // espera a rodada normal acabar pra não pular as fotos
+  const antes = { ...estado.versoes };
+  await atualizarSiteToin(ligacao.getSock, { donoJid: ligacao.donoJid, telefone: ligacao.telefone, fotos: true });
+  const NOMES = { discord: 'Discord', zap: 'WhatsApp', tomoko: 'Tomoko' };
+  const linhas = Object.entries(NOMES).map(([n, rotulo]) => {
+    if (ultimasFalhas[n]) return `⚠️ ${rotulo}: não consegui (${String(ultimasFalhas[n]).slice(0, 60)})`;
+    return estado.versoes[n] !== antes[n] ? `✅ ${rotulo}: foto nova` : `▫️ ${rotulo}: igual`;
+  });
+  return `📸 *fotos do site*\n${linhas.join('\n')}\n\nO site já está com elas. Se a página estiver aberta, é só recarregar.`;
 }

@@ -1,0 +1,55 @@
+# toinnetuh.com.br
+# Buscadores podem indexar. Robôs de IA (treino, busca com IA e agentes) não têm permissão.
+
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
+User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: GoogleOther
+User-agent: GoogleOther-Image
+User-agent: Google-CloudVertexBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Bytespider
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: meta-externalfetcher
+User-agent: FacebookBot
+User-agent: Amazonbot
+User-agent: cohere-ai
+User-agent: cohere-training-data-crawler
+User-agent: Diffbot
+User-agent: ImagesiftBot
+User-agent: Omgilibot
+User-agent: Omgili
+User-agent: YouBot
+User-agent: AI2Bot
+User-agent: Ai2Bot-Dolma
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
+User-agent: Timpibot
+User-agent: Webzio-Extended
+User-agent: img2dataset
+User-agent: PanguBot
+User-agent: Kangaroo Bot
+User-agent: Novellum
+User-agent: bedrockbot
+User-agent: LinerBot
+User-agent: Andibot
+User-agent: TikTokSpider
+User-agent: Brightbot
+User-agent: Crawlspace
+User-agent: Scrapy
+User-agent: ia_archiver
+Disallow: /
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /bastidores

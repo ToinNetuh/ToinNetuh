@@ -1,0 +1,4 @@
+# Sem uso por IA: nenhum texto, imagem, código ou design deste site pode ser usado para treinar, alimentar ou servir de referência para IA.
+User-Agent: *
+Disallow: /
+Disallow: *

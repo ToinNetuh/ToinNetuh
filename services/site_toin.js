@@ -16,6 +16,7 @@ import { contribuicoes, sequencias } from './github_card.js';
 // - Conta as visitas pelo log do nginx (/var/log/nginx/toinnetuh.access.log).
 // - *site: card com visitas, recados, status e certificado; *site agora <texto>; *site recados [on|off].
 // - *site foto: busca na hora as fotos de perfil (Discord, zap, Tomoko) em vez de esperar a de 1x por dia.
+// - /api/presenca.json a cada 30 s: o que o dono está fazendo no Discord e se está online no zap.
 // - *site painel: link privado para /bastidores (analytics: dias, origens, aparelhos, horários e o segredo da Albedo).
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -727,6 +728,56 @@ ${tile('acharam o segredo', totalSegredo())}
 </main></body></html>`;
 }
 
+// ---------------------------------------------------------------- presença (Discord + zap) no contato do site
+// /api/presenca.json a cada 30 s: status e atividades do Discord (gravados pelo bot em dados/presenca_discord.json)
+// e se o dono está online no zap ou quando foi visto por último.
+const PRESENCA = join(PASTA, 'api', 'presenca.json');
+const PRESENCA_DISCORD = join(RAIZ, 'dados', 'presenca_discord.json');
+const zapPresenca = { online: false, desde: null, vistoEm: null };
+let sockOuvido = null;
+
+function ouvirZap(getSock, alvos) {
+  const sock = getSock?.();
+  if (!sock?.ev) return null;
+  if (sock !== sockOuvido) {
+    sockOuvido = sock;
+    const bases = alvos.map((a) => a.split('@')[0].split(':')[0]);
+    sock.ev.on('presence.update', ({ presences }) => {
+      for (const [jid, p] of Object.entries(presences || {})) {
+        if (!bases.includes(String(jid).split('@')[0].split(':')[0])) continue;
+        const agora = Date.now();
+        const on = ['available', 'composing', 'recording'].includes(p?.lastKnownPresence);
+        if (on) {
+          if (!zapPresenca.online) zapPresenca.desde = agora;
+          zapPresenca.online = true;
+        } else {
+          if (zapPresenca.online) zapPresenca.vistoEm = agora;
+          zapPresenca.online = false;
+          if (p?.lastSeen) zapPresenca.vistoEm = p.lastSeen * 1000;
+        }
+      }
+    });
+  }
+  return sock;
+}
+
+function escreverPresenca(getSock, alvos) {
+  const sock = ouvirZap(getSock, alvos);
+  if (sock?.presenceSubscribe) for (const j of alvos) sock.presenceSubscribe(j).catch(() => {});
+  let discord = null;
+  try {
+    const d = JSON.parse(readFileSync(PRESENCA_DISCORD, 'utf8'));
+    discord = { status: d.status || 'offline', atividades: Array.isArray(d.atividades) ? d.atividades : [] };
+  } catch {}
+  if (zapPresenca.vistoEm && zapPresenca.vistoEm !== estado.zapVisto) { estado.zapVisto = zapPresenca.vistoEm; salvar(); }
+  const zap = {
+    online: zapPresenca.online,
+    desde: zapPresenca.online ? zapPresenca.desde : null,
+    vistoEm: zapPresenca.online ? null : (zapPresenca.vistoEm || estado.zapVisto || null),
+  };
+  gravar(PRESENCA, JSON.stringify({ discord, zap, atualizado: Date.now() }));
+}
+
 // ---------------------------------------------------------------- liga tudo
 let ligacao = null;
 export function iniciarSiteToin(getSock, donoJid, telefone) {
@@ -737,6 +788,10 @@ export function iniciarSiteToin(getSock, donoJid, telefone) {
   const rodar = () => atualizarSiteToin(getSock, { donoJid, telefone }).catch((e) => console.error('[site] erro:', e.message));
   setTimeout(rodar, 60 * 1000);
   setInterval(rodar, INTERVALO);
+  const alvosZap = [...new Set([telefone && `${telefone}@s.whatsapp.net`, donoJid].filter(Boolean))];
+  const presenca = () => { try { escreverPresenca(getSock, alvosZap); } catch (e) { console.error('[site] presença:', e.message); } };
+  setTimeout(presenca, 20 * 1000);
+  setInterval(presenca, 30 * 1000);
   console.log('[site] ligado (toinnetuh.com.br: dados a cada 15 min, recados na porta 3013)');
 }
 

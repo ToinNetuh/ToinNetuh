@@ -27,12 +27,25 @@ map $http_user_agent $toin_robo_ia {
     default 0;
     "~*(GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-Web|Claude-User|Claude-SearchBot|anthropic-ai|CCBot|GoogleOther|Google-CloudVertexBot|PerplexityBot|Perplexity-User|Bytespider|Applebot-Extended|meta-externalagent|meta-externalfetcher|FacebookBot|Amazonbot|cohere-ai|cohere-training|Diffbot|ImagesiftBot|Omgili|YouBot|AI2Bot|Ai2Bot-Dolma|DuckAssistBot|MistralAI|Timpibot|Webzio|img2dataset|PanguBot|Kangaroo Bot|Novellum|bedrockbot|LinerBot|Andibot|TikTokSpider|Brightbot|Crawlspace|Scrapy|ia_archiver|HTTrack|SiteSucker|Firecrawl|Jina|Scrapingbee|Apify)" 1;
 }
-# os avisos (robots.txt, ai.txt, tdmrep) continuam abertos para o robô ler que não pode
-map "$toin_robo_ia:$uri" $toin_barrar {
+# servidores alugados (Hetzner, AWS, Google Cloud...): IA disfarçada de navegador roda neles.
+# A lista vem de scripts/site_datacenter.py (Google e Bing liberados lá).
+geo $toin_dc {
     default 0;
-    "~^1:/(?!robots\\.txt$|ai\\.txt$|\\.well-known/tdmrep\\.json$)" 1;
+    include /etc/nginx/toin/datacenter.conf;
+}
+# prévias de link que rodam em servidor: estas passam mesmo vindo de datacenter
+map $http_user_agent $toin_previa {
+    default 0;
+    "~*(facebookexternalhit|WhatsApp|TelegramBot|Discordbot|Twitterbot|Slackbot|LinkedInBot)" 1;
+}
+# chave = robô de IA, datacenter, prévia. Barra robô de IA sempre e datacenter que não é prévia.
+# Os avisos (robots.txt, ai.txt, tdmrep) e o desafio do certbot continuam abertos.
+map "$toin_robo_ia$toin_dc$toin_previa:$uri" $toin_barrar {
+    default 0;
+    "~^(1..|010):/(?!robots\\.txt$|ai\\.txt$|\\.well-known/(tdmrep\\.json$|acme-challenge/))" 1;
 }
 """
+LISTA_DC = '/etc/nginx/toin/datacenter.conf'
 
 COMUM = """
     root /var/www/toinnetuh;
@@ -147,6 +160,9 @@ def publicar_arquivos():
     print(f'{n} arquivos publicados em {PASTA}')
 
 def escrever_nginx():
+    if not os.path.exists(LISTA_DC):  # lista vazia até rodar scripts/site_datacenter.py
+        os.makedirs(os.path.dirname(LISTA_DC), exist_ok=True)
+        open(LISTA_DC, 'w').write('# vazio: rode python3 scripts/site_datacenter.py\n')
     texto = conf_https() if os.path.exists(CERT) else conf_http()
     antigo = open(CONF).read() if os.path.exists(CONF) else None
     open(CONF, 'w').write(texto)
@@ -187,6 +203,7 @@ def teste():
         print('robô de IA na página ->', sh(f'curl -s -o /dev/null -w "%{{http_code}}" -A "GPTBot/1.2" {base}/')[1], '(tem que ser 403)')
         print('robô de IA no robots.txt ->', sh(f'curl -s -o /dev/null -w "%{{http_code}}" -A "GPTBot/1.2" {base}/robots.txt')[1], '(tem que ser 200)')
         print('prévia do zap ->', sh(f'curl -s -o /dev/null -w "%{{http_code}}" -A "WhatsApp/2.24" {base}/')[1], '(tem que ser 200)')
+        print('lista de datacenter ->', sh(f'grep -c " 1;" {LISTA_DC}')[1], 'redes barradas')
         print('aviso noai ->', sh(f'curl -sI {base}/ | grep -i x-robots-tag')[1] or 'faltando')
     print(sh(f'getent hosts {DOMINIO}')[1] or 'DNS: o domínio ainda não resolve')
 

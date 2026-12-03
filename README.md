@@ -20,7 +20,7 @@
 <tr>
 <td>
 
-◆ &nbsp;Desenvolvo **bots para WhatsApp e Discord** em Node.js, com comandos, notificações e integrações<br/>
+◆ &nbsp;Desenvolvo **bots para WhatsApp, Discord e Telegram** em Node.js, com comandos, notificações e integrações<br/>
 ◆ &nbsp;Automatizo **documentos e rotinas administrativas** com Python: relatórios, PDFs e planilhas<br/>
 ◆ &nbsp;Construo **agentes de IA** e conecto sistemas por API e automação web<br/>
 ◆ &nbsp;Estudante universitário, sempre estudando algo novo
@@ -30,6 +30,14 @@
 </table>
 
 <div align="center">
+
+<a href="#"><img src="./assets/divider-bw.svg" width="100%"/></a>
+
+<a href="#"><img src="./assets/title-projetos-bw.svg" width="100%" alt="Projetos"/></a>
+
+<a href="https://toinnetuh.com.br"><img src="./assets/projeto-site-bw.svg" width="100%" alt="toinnetuh.com.br: Meu site, em formato de página de mangá"/></a>
+<a href="https://github.com/ToinNetuh/Tomoko-BOT"><img src="./assets/projeto-tomoko-bw.svg" width="100%" alt="Tomoko: Bot com música, figurinhas, IA e Pokémon"/></a>
+<a href="https://github.com/ToinNetuh/agente-juridico"><img src="./assets/projeto-juridico-bw.svg" width="100%" alt="Agente Jurídico: Agentes de IA para prazos, peças e contratos"/></a>
 
 <a href="#"><img src="./assets/divider-bw.svg" width="100%"/></a>
 
@@ -45,6 +53,7 @@
 <br/>
 <a href="#"><img src="https://img.shields.io/badge/WhatsApp_Bots-2a2a2a?style=for-the-badge&logo=whatsapp&logoColor=white"/></a>
 <a href="#"><img src="https://img.shields.io/badge/Discord_Bots-2a2a2a?style=for-the-badge&logo=discord&logoColor=white"/></a>
+<a href="#"><img src="https://img.shields.io/badge/Telegram_Bots-2a2a2a?style=for-the-badge&logo=telegram&logoColor=white"/></a>
 <a href="#"><img src="https://img.shields.io/badge/Linux-2a2a2a?style=for-the-badge&logo=linux&logoColor=white"/></a>
 <a href="#"><img src="https://img.shields.io/badge/Git-2a2a2a?style=for-the-badge&logo=git&logoColor=white"/></a>
 <a href="#"><img src="https://img.shields.io/badge/VS_Code-2a2a2a?style=for-the-badge&logo=vscodium&logoColor=white"/></a>

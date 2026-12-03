@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200" width="1200" height="200" role="img" aria-label="Obrigado pela visita">
 <defs>
   <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-    <circle cx="4.5" cy="4.5" r="1.7" fill="#ffffff"/></pattern>
+    <circle cx="4.5" cy="4.5" r="1.7" fill="#ff5fd2"/></pattern>
   <linearGradient id="hf" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>
   <mask id="hm"><rect width="1200" height="200" fill="url(#hf)"/></mask>
   <clipPath id="c"><rect width="1200" height="200" rx="16"/></clipPath>
@@ -17,7 +17,7 @@
   <rect width="1200" height="200" fill="#000000"/>
   <rect width="1200" height="200" fill="url(#dots)" mask="url(#hm)"/>
   <text x="600" y="80" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="30" font-weight="800" fill="#ffffff">Obrigado pela visita</text>
-  <text x="600" y="110" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="5" fill="#9a9a9a">GITHUB.COM/TOINNETUH</text>
+  <text x="600" y="110" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="5" fill="#ff5fd2">GITHUB.COM/TOINNETUH</text>
   <path class="wb" d="M0 168 Q150 150 300 168 T600 168 T900 168 T1200 168 T1500 168 T1800 168 V200 H0Z" fill="#2a2a2a"/>
   <path class="wa" d="M0 182 Q150 196 300 182 T600 182 T900 182 T1200 182 T1500 182 T1800 182 V200 H0Z" fill="#161616" stroke="#5c5c5c" stroke-width="1"/>
   <g transform="translate(420 70)"><path class="pulse" d="M0,-1 L1,0 L0,1 L-1,0Z" fill="#ffffff" transform="scale(6)" style="animation-delay:0s"/></g>

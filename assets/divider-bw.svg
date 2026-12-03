@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 34" width="1200" height="34">
 <defs>
   <linearGradient id="l" x1="0" x2="1">
-    <stop offset="0" stop-color="#9a9a9a" stop-opacity="0"/><stop offset=".5" stop-color="#9a9a9a"/><stop offset="1" stop-color="#9a9a9a" stop-opacity="0"/>
+    <stop offset="0" stop-color="#ff5fd2" stop-opacity="0"/><stop offset=".5" stop-color="#ff5fd2"/><stop offset="1" stop-color="#ff5fd2" stop-opacity="0"/>
   </linearGradient>
 </defs>
 <style>
@@ -9,7 +9,7 @@
 @keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
 </style>
 <rect x="80" y="16.5" width="1040" height="1.5" fill="url(#l)"/>
-<g transform="translate(600 17)"><path class="pulse" d="M0,-1 L1,0 L0,1 L-1,0Z" fill="#9a9a9a" transform="scale(7)" style="animation-delay:0s"/></g>
+<g transform="translate(600 17)"><path class="pulse" d="M0,-1 L1,0 L0,1 L-1,0Z" fill="#ff5fd2" transform="scale(7)" style="animation-delay:0s"/></g>
 <g transform="translate(576 17)"><path class="pulse" d="M0,-1 L1,0 L0,1 L-1,0Z" fill="#5c5c5c" transform="scale(3)" style="animation-delay:0.9s"/></g>
 <g transform="translate(624 17)"><path class="pulse" d="M0,-1 L1,0 L0,1 L-1,0Z" fill="#5c5c5c" transform="scale(3)" style="animation-delay:1.8s"/></g>
 </svg>

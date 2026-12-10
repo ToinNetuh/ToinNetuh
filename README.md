@@ -10,7 +10,7 @@
 
 <a href="#"><img src="./assets/title-sobre-bw.svg?v=18d017dc38" width="100%" alt="Sobre mim"/></a>
 
-<a href="#"><img src="./assets/status-bw.svg?v=78aa3a0b74" width="100%" alt="Perfil: Toin, desenvolvedor de automações — Python, Node.js, bots, IA e integrações"/></a>
+<a href="#"><img src="./assets/status-bw.svg?v=81606f3caf" width="100%" alt="Perfil: Toin, desenvolvedor de automações — Python, Node.js, bots, IA e integrações"/></a>
 
 </div>
 
@@ -72,7 +72,7 @@
 
 <a href="#"><img src="./assets/title-contato-bw.svg?v=abccb68915" width="100%" alt="Contato"/></a>
 
-<a href="https://wa.me/5562996638900?text=Ol%C3%A1%2C%20Toin!%20Vim%20pelo%20seu%20GitHub."><img src="./assets/contato-zap-bw.svg?v=4c9f3a4f64" width="49%" alt="WhatsApp: (62) 99663-8900"/></a>
+<a href="https://wa.me/5562996638900?text=Ol%C3%A1%2C%20Toin!%20Vim%20pelo%20seu%20GitHub."><img src="./assets/contato-zap-bw.svg?v=c1fee5b298" width="49%" alt="WhatsApp: (62) 99663-8900"/></a>
 <a href="https://discord.com/users/428643172936056842"><img src="./assets/contato-discord-bw.svg?v=3898220e24" width="49%" alt="Discord: toiniu"/></a>
 
 <br/><br/>
